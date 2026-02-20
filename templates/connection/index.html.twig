@@ -1,0 +1,63 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Database Connection Configuration{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <h1 class="mb-4">Database Connection Configuration</h1>
+
+    {% for message in app.flashes('success') %}
+        <div class="alert alert-success">
+            {{ message }}
+        </div>
+    {% endfor %}
+
+    <div class="row">
+        <!-- MAIN Database -->
+        <div class="col-md-6">
+            <div class="card mb-4">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">MAIN Database</h5>
+                    {% if mainConnected %}
+                        <span class="badge bg-success">Connected</span>
+                    {% else %}
+                        <span class="badge bg-danger">Disconnected</span>
+                    {% endif %}
+                </div>
+                <div class="card-body">
+                    {{ form_start(mainForm) }}
+                        {{ form_widget(mainForm) }}
+                        <button type="submit" class="btn btn-primary mt-3">Save MAIN Config</button>
+                    {{ form_end(mainForm) }}
+                </div>
+            </div>
+        </div>
+
+        <!-- TARGET Database -->
+        <div class="col-md-6">
+            <div class="card mb-4">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">TARGET Database</h5>
+                    {% if targetConnected %}
+                        <span class="badge bg-success">Connected</span>
+                    {% else %}
+                        <span class="badge bg-danger">Disconnected</span>
+                    {% endif %}
+                </div>
+                <div class="card-body">
+                    {{ form_start(targetForm) }}
+                        {{ form_widget(targetForm) }}
+                        <button type="submit" class="btn btn-primary mt-3">Save TARGET Config</button>
+                    {{ form_end(targetForm) }}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% if mainConnected and targetConnected %}
+        <div class="mt-4 text-center">
+            <a href="{{ path('app_schema') }}" class="btn btn-lg btn-success">Go to Schema Matching</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
